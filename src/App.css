@@ -1,0 +1,156 @@
+:root {
+  --primary-color: #2c3e50;
+  --accent-color: #3498db;
+  --bg-dark: #1a1a1a;
+  --text-light: #f4f4f4;
+  --menu-width: 280px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Conteneur principal */
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+/* Barre de recherche */
+.searchBar input {
+  width: 300px;
+  padding: 12px 20px;
+  margin-bottom: 30px;
+  border-radius: 25px;
+  border: 1px solid #444;
+  background-color: #333;
+  color: white;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.searchBar input:focus {
+  border-color: var(--accent-color);
+}
+
+/* Liste de tâches */
+.task-list {
+  list-style: none;
+  padding: 0;
+  width: 300px;
+  
+}
+
+.task-item {
+  background: #252525;
+  margin: 10px 0;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.2s;
+}
+
+.task-item:hover {
+  transform: translateX(5px);
+  background: #2a2a2a;
+}
+
+/* Le fameux Menu latéral (Drawer) */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -280px; /* Caché à gauche par défaut */
+  width: var(--menu-width);
+  height: 100vh;
+  background-color: #111;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Classe pour ouvrir le menu */
+.side-menu.open {
+  transform: translateX(280px); /* Déroule vers la droite */
+}
+
+/* Bouton flottant (+) */
+/* Modifiez votre sélecteur existant .myButton dans App.css */
+.addButton {
+  /* --- Styles pour le positionnement et la forme --- */
+  position: fixed;
+  bottom: 20px; /* Espace depuis le bas de l'écran */
+  right: 20px;  /* Espace depuis la droite de l'écran */
+  width: 56px;  /* Une taille plus standard pour un bouton d'action flottant */
+  height: 56px; /* Doit être égal à la largeur pour un cercle parfait */
+  border-radius: 50%; /* Crée la forme circulaire */
+  
+  /* --- Styles pour l'apparence --- */
+  background-color: #3498db; /* Un bleu plus vif et moderne */
+  color: white; /* Couleur du symbole '+' */
+  border: none; /* Supprime la bordure par défaut du bouton */
+  font-size: 24px; /* Taille du symbole '+' */
+  font-weight: bold; /* Rend le '+' plus visible */
+  
+  /* --- LA CORRECTION CLÉ : CENTRAGE AVEC FLEXBOX --- */
+  display: flex;           /* Active Flexbox sur le bouton */
+  justify-content: center; /* Centre horizontalement le '+' */
+  align-items: center;     /* Centre verticalement le '+' */
+  
+  /* --- Styles pour l'interaction et la finition --- */
+  cursor: pointer; /* Change le curseur au survol */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Ajoute une ombre pour un effet de profondeur */
+  transition: background-color 0.2s, transform 0.1s; /* Animation fluide au survol/clic */
+}
+
+/* Style optionnel au survol (hover) */
+.addButton:hover {
+  background-color: #2980b9; /* Bleu légèrement plus foncé */
+}
+
+/* Style optionnel au clic (active) */
+.addButton:active {
+  transform: scale(0.95); /* Effet d'enfoncement au clic */
+}
+
+.task-list {
+  width: 300px;  /* déjà présent */
+  display: flex;
+  flex-direction: column;
+}
+
+.task-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuButton {
+  position: fixed;
+  top: 20px; /* Espace depuis le haut de l'écran */
+  left: 20px; /* Espace depuis la gauche de l'écran */
+  width: 40px; /* Taille plus petite pour un bouton de menu */
+  height: 40px; /* Doit être égal à la largeur pour un cercle parfait */
+  border-radius: 50%; /* Crée la forme circulaire */
+  
+  background-color: #3498db; /* Un bleu vif pour le bouton de menu */
+  color: white; /* Couleur du symbole '📋' */
+  border: none; /* Supprime la bordure par défaut du bouton */
+  font-size: 20px; /* Taille du symbole '📋' */
+  
+  display: flex;           /* Active Flexbox sur le bouton */
+  justify-content: center; /* Centre horizontalement le symbole */
+  align-items: center;     /* Centre verticalement le symbole */
+  
+  cursor: pointer; /* Change le curseur au survol */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Ajoute une ombre pour un effet de profondeur */
+  transition: background-color 0.2s, transform 0.1s; /* Animation fluide au survol/clic */
+}
